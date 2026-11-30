@@ -31,7 +31,7 @@ SCOPES = [
 ]
 
 # You'll probably want to update this
-PROGRAM_NAME = "316G"
+PROGRAM_NAME = "317G"
 
 # These can probably stay the same
 DATA_SPREADSHEET_ID = "1tu0jNOpXEqCeEN4UKvk_Av5DE46CPNCjXBjDYZ6jhHQ"
@@ -330,8 +330,12 @@ def check():
                 print(f"  OK: {client.client_name} -> {title}")
             except HttpError as error:
                 failures += 1
-                print(f"  ERROR: {client.client_name}: {error.status_code} {error.reason}")
-        print(f"Done: {len(clients) - failures} OK, {failures} failed. Nothing was copied.")
+                print(
+                    f"  ERROR: {client.client_name}: {error.status_code} {error.reason}"
+                )
+        print(
+            f"Done: {len(clients) - failures} OK, {failures} failed. Nothing was copied."
+        )
 
 
 def main():
